@@ -13,7 +13,7 @@
   <img src="assets/logo.png" alt="tapboard logo" width="112" height="112">
 </a>
 
-<h3 align="center">tapboard</h3>
+<h3 align="center">Tapboard</h3>
 
 <p align="center">
   Zero-dependency terminal visualizer &amp; onboard flasher for the <code>1189:8890</code> 6-key + knob macropad.
