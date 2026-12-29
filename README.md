@@ -64,21 +64,9 @@
 
 ## About The Project
 
-```text
- TAPBOARD 1189:8890  [3/3 if]   LIVE   [L1/1]  normal
-
- ╭○───────────────────────────────────────────────────────○╮
- │  ┌─────────┐  ┌─────────┐  ┌─────────┐                  │
- │  │ K1    ┼ │  │ K2    ┼ │  │ K3    ┼ │      ╭─────╮     │
- │  │  LEFT   │  │   UP    │  │  C+UP   │     ╱   │   ╲    │
- │  └─────────┘  └─────────┘  └─────────┘    │    ●    │   │
- │                                            ╲       ╱    │
- │  ┌─────────┐  ┌─────────┐  ┌─────────┐      ╰─────╯     │
- │  │ K4    ┼ │  │ K5    ┼ │  │ K6    ┼ │                  │
- │  │  RIGHT  │  │  DOWN   │  │  RCTRL  │      ↺  ◉  ↻     │
- │  └─────────┘  └─────────┘  └─────────┘                  │
- ╰○───────────────────────────────────────────────────────○╯
-```
+<p align="center">
+  <img src="assets/screenshot.png" alt="Tapboard running in Alacritty" width="760">
+</p>
 
 `tapboard` gives your cheap CH57x (`1189:8890`) 6-key + rotary knob macropad a crisp terminal home:
 
