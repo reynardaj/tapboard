@@ -42,7 +42,7 @@
     <li>
       <a href="#getting-started">Getting Started</a>
       <ul>
-        <li><a href="#windows-recommended-wsl2--usbipd">Windows (WSL2 + usbipd)</a></li>
+        <li><a href="#windows-native-no-wsl">Windows (Native, No WSL)</a></li>
         <li><a href="#linux-native">Linux (Native)</a></li>
         <li><a href="#macos">macOS</a></li>
       </ul>
@@ -101,39 +101,42 @@
 
 ## Getting Started
 
-`tapboard`'s live event reader uses Linux `/dev/input/event*` (`evdev`).
+`tapboard` uses **Win32 Raw Input + ANSI VT100** natively on Windows, and **`evdev` + `curses`** natively on Linux — zero third-party Python packages on either OS.
 
-### Windows (WSL2 + usbipd)
+### Windows (Native, No WSL)
 
-> **Flash-only vs full TUI:** To **flash** keymaps natively on Windows, you only need `ch57x-keyboard-tool` (`cargo install ch57x-keyboard-tool`). To run the **full live `tapboard` TUI**, forward the macropad into WSL2 with `usbipd-win`.
-
-1. **Install `usbipd-win`** (PowerShell as **Administrator**):
+1. **Ensure Python 3 is installed** (skip if already installed):
    ```powershell
-   winget install --interactive --exact dorssel.usbipd-win
+   winget install Python.Python.3.12
    ```
-   Restart PowerShell if prompted.
 
-2. **Find & bind the macropad** (`1189:8890`, one-time, **Administrator**):
+2. **Install with one line** (downloads `tapboard.py` + prebuilt `ch57x-keyboard-tool.exe` into `%LOCALAPPDATA%\tapboard` and adds `tapboard` to your `PATH`):
    ```powershell
-   usbipd list
-   usbipd bind --busid <BUSID>
+   irm https://raw.githubusercontent.com/reynardaj/tapboard/main/install.ps1 | iex
    ```
-   *(If Windows holds the device, use `usbipd bind --force --busid <BUSID>`.)*
 
-3. **Attach it to WSL2** (normal PowerShell, each time you plug it in):
+3. **Run in Windows Terminal or PowerShell:**
    ```powershell
-   usbipd attach --wsl --busid <BUSID>
+   tapboard
    ```
 
-4. **Clone & run inside WSL2 (Ubuntu):**
-   ```bash
-   git clone https://github.com/reynardaj/tapboard.git
-   cd tapboard
-   sudo usermod -aG input $USER   # re-open WSL shell after
-   cargo install ch57x-keyboard-tool   # optional, needed for flashing
-   python3 tapboard.py
-   ```
-   *(Return the macropad to Windows anytime with `usbipd detach --busid <BUSID>`.)*
+> **Live visualizer works immediately** — no drivers, no admin, no WSL.
+> **For flashing (`f`) only:** install [UsbDk](https://github.com/daynix/UsbDk/releases) once and replug the macropad.
+>
+> <details>
+> <summary>Alternative: Windows via WSL2 + usbipd-win</summary>
+>
+> ```powershell
+> # PowerShell (Admin)
+> winget install --interactive --exact dorssel.usbipd-win
+> usbipd list
+> usbipd bind --busid <BUSID>
+>
+> # PowerShell (Normal)
+> usbipd attach --wsl --busid <BUSID>
+> ```
+> Then run the Linux steps inside WSL2.
+> </details>
 
 ---
 
@@ -186,13 +189,14 @@ ch57x-keyboard-tool upload macropad.yaml
 
 | OS | Live Visualizer | Flash Onboard Memory |
 | :--- | :--- | :--- |
-| **Windows** | `python3 tapboard.py` (in WSL2 after `usbipd attach`) | Press `f` in TUI, or `ch57x-keyboard-tool upload macropad.yaml` |
+| **Windows** | `tapboard` (native Win32 Raw Input + ANSI VT100) | Press `f` in TUI (needs UsbDk once) |
 | **Linux** | `python3 tapboard.py` | Press `f` in TUI (auto-syncs `keymap.json`) |
 | **macOS** | Via Linux VM with USB passthrough | `ch57x-keyboard-tool upload macropad.yaml` |
 
 **Useful flags:**
 ```bash
-python3 tapboard.py --list                # list matched 1189:8890 event nodes
+python3 tapboard.py --list                # list matched 1189:8890 input devices
+python3 tapboard.py --ansi                # force zero-dependency ANSI VT100 renderer
 python3 tapboard.py --keymap custom.json  # custom live keymap path
 python3 tapboard.py --config custom.yaml  # custom ch57x YAML path
 ```
@@ -229,8 +233,9 @@ python3 tapboard.py --config custom.yaml  # custom ch57x YAML path
 - [x] Live 2D terminal visualizer for `1189:8890`
 - [x] Integrated `ch57x-keyboard-tool` editor, validator, and flasher
 - [x] Clickable mouse UI + scroll wheel knob support
+- [x] Native Windows backend (Win32 Raw Input + ANSI VT100 + `install.ps1` one-liner)
+- [ ] Prebuilt single-file Windows `.exe` via GitHub Actions
 - [ ] LED backlight mode selector (`ch57x-keyboard-tool led`)
-- [ ] Native Windows HID backend (no WSL2 required)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
