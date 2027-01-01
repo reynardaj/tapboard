@@ -89,21 +89,19 @@
 
 ## Getting Started
 
-`tapboard` uses **Win32 Raw Input + ANSI VT100** natively on Windows, and **`evdev` + `curses`** natively on Linux — zero third-party Python packages on either OS.
-
-### Windows (Native, No WSL)
+### Windows 
 
 1. **Check if python3 is installed already or not**:
    ```powershell
    winget install Python.Python.3.12
    ```
 
-2. **Install with one line**:
+2. **Install**:
    ```powershell
    irm https://raw.githubusercontent.com/reynardaj/tapboard/main/install.ps1 | iex
    ```
 
-3. **Run in Windows Terminal or PowerShell:**
+3. **Run**:
    ```powershell
    tapboard
    ```
