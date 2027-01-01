@@ -91,7 +91,7 @@
 
 ### Windows 
 
-1. **Check if python3 is installed already or not**:
+1. **Check**:
    ```powershell
    winget install Python.Python.3.12
    ```
