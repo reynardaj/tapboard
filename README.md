@@ -93,12 +93,12 @@
 
 ### Windows (Native, No WSL)
 
-1. **Ensure Python 3 is installed** (skip if already installed):
+1. **Check if python3 is installed already or not**:
    ```powershell
    winget install Python.Python.3.12
    ```
 
-2. **Install with one line** (downloads `tapboard.py` + prebuilt `ch57x-keyboard-tool.exe` into `%LOCALAPPDATA%\tapboard` and adds `tapboard` to your `PATH`):
+2. **Install with one line**:
    ```powershell
    irm https://raw.githubusercontent.com/reynardaj/tapboard/main/install.ps1 | iex
    ```
